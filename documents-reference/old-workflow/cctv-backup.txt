@@ -1,0 +1,5 @@
+Step 1.5: Signal Cameras
+├── Request footage from traffic department
+├── Fixed cameras, known GPS coordinates
+├── Process periodic snapshots
+└── Lowest priority, bureaucratic delays

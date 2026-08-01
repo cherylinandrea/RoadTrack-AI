@@ -1,0 +1,55 @@
+┌─────────────────────────────────────────────────────────────────┐
+│                    DATA EXTRACTION LAYER                        │
+│                                                                 │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐                  │
+│  │ IoT Cam  │    │  Drone   │    │ Public   │                  │
+│  │ on Buses │    │ Footage  │    │ CCTVs    │                  │
+│  │(PRIMARY) │    │ (BACKUP) │    │(BACKUP)  │                  │
+│  └────┬─────┘    └────┬─────┘    └────┬─────┘                  │
+│       │               │               │                         │
+│       └───────────────┼───────────────┘                         │
+│                       ▼                                         │
+│              ┌────────────────┐                                 │
+│              │  VIDEO STORAGE │                                 │
+│              │  (Local/Cloud) │                                 │
+│              └───────┬────────┘                                 │
+└──────────────────────┼──────────────────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    AI PROCESSING LAYER                           │
+│                                                                 │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │              YOLOv8 Pothole Detection                    │   │
+│  │  • Frame extraction (1 frame every 0.5 seconds)          │   │
+│  │  • Pothole/Crack/Surface Wear detection                  │   │
+│  │  • Severity classification (Minor/Moderate/Severe)       │   │
+│  │  • GPS coordinate tagging                                │   │
+│  │  • Timestamp extraction (OCR on video timestamp)         │   │
+│  └─────────────────────┬────────────────────────────────────┘   │
+│                        │                                        │
+│                        ▼                                        │
+│              ┌─────────────────────┐                            │
+│              │  DATABASE (Django)  │                            │
+│              │  • Pothole ID       │                            │
+│              │  • Image            │                            │
+│              │  • GPS coordinates  │                            │
+│              │  • Severity         │                            │
+│              │  • Timestamp        │                            │
+│              │  • Status           │                            │
+│              └─────────┬───────────┘                            │
+└────────────────────────┼────────────────────────────────────────┘
+                         │
+                         ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    VISUALIZATION LAYER                           │
+│                                                                 │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │           React + Leaflet Dashboard                       │   │
+│  │  • OpenStreetMap with pothole markers                    │   │
+│  │  • Color-coded by severity (Green/Yellow/Red)            │   │
+│  │  • Click marker → view image + details                   │   │
+│  │  • Filter by date, area, severity                        │   │
+│  │  • Export reports for authorities                        │   │
+│  └──────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────┘

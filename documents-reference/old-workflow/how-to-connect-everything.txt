@@ -1,0 +1,9 @@
+[Vehicle Battery 12V]
+        │
+        ▼
+[12V to 5V Converter]──────[Raspberry Pi/Jetson]
+        │                        │
+        │                        ├────[Camera Module] (faces road)
+        │                        ├────[GPS Module] (USB/GPIO pins)
+        │                        ├────[microSD Card] (storage)
+        │                        └────[WiFi Module] (for upload)

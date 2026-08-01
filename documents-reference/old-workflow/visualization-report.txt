@@ -1,0 +1,27 @@
+Step 3.1: React Dashboard (Frontend)
+├── Map view (Leaflet + OpenStreetMap)
+│   ├── Red markers = Severe (need immediate action)
+│   ├── Yellow markers = Moderate
+│   └── Green markers = Minor
+├── Click marker → popup with:
+│   ├── Image of pothole
+│   ├── GPS coordinates
+│   ├── Detection date
+│   ├── Severity level
+│   └── "Mark as Repaired" button
+├── Filters:
+│   ├── Date range
+│   ├── Severity
+│   ├── Area/zone
+│   └── Status (new, in-progress, repaired)
+└── Analytics:
+    ├── Total potholes detected this month
+    ├── Repairs completed
+    ├── Average response time
+    └── Most damaged stretches (heatmap)
+
+Step 3.2: Django Backend API
+├── /api/detect → receives frame, runs model, returns result
+├── /api/potholes → CRUD operations for pothole data
+├── /api/report → generates reports (PDF/CSV)
+└── /api/stats → dashboard statistics

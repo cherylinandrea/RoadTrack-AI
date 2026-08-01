@@ -1,0 +1,6 @@
+Step 1.4: Drone Survey
+├── DJI Mini series (₹30,000-50,000)
+├── Fly over known problematic stretches
+├── Record 4K video, GPS auto-embedded
+├── Process same way as bus footage
+└── Useful for highways, areas buses don't cover

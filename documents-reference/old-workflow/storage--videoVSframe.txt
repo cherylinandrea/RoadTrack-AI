@@ -1,0 +1,21 @@
+┌─────────────────────────────────────────────────────────────┐
+│                    STORAGE STRATEGY                          │
+│                                                              │
+│  During Trip (Raspberry Pi):                                │
+│  ├── Record continuous video in 10-min chunks               │
+│  ├── Every 5 seconds, capture a frame                       │
+│  ├── Run a LIGHT detection on that frame (MobileNet SSD)    │
+│  ├── If pothole suspected → save that 30-sec clip           │
+│  └── If no pothole → discard video chunk after 1 hour       │
+│                                                              │
+│  After Trip (Cloud Processing):                             │
+│  ├── Upload only "suspected pothole" clips                  │
+│  ├── Run FULL YOLOv8 on these clips                         │
+│  ├── Save: Best frame (JPG) + GPS + metadata                │
+│  └── Delete video clip after 30 days (keep frame forever)   │
+│                                                              │
+│  Storage Estimate per Bus per Day (8 hours):                │
+│  ├── Raw video (if saved): 128GB → NOT FEASIBLE             │
+│  ├── Suspected clips only: ~2-5GB                           │
+│  └── Frames + GPS data: ~100MB                              │
+└─────────────────────────────────────────────────────────────┘

@@ -1,0 +1,20 @@
+path: C:/projects/roadsense-ai/backend/ml/datasets/road_damage_det
+train: images/train/images
+val: images/valid/images
+test: images/test/images
+
+nc: 7
+names:
+- alligator cracking
+- edge cracking
+- longitudinal cracking
+- patching
+- pothole
+- rutting
+- transverse cracking
+roboflow:
+  license: CC BY 4.0
+  project: road_damage_det
+  url: https://universe.roboflow.com/baka-1ravj/road-damage-det/dataset/1
+  version: 1
+  workspace: baka-1ravj
